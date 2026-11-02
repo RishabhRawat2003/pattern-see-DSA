@@ -103,6 +103,12 @@ import {
   recursiveTreeFrames,
 } from "./recursion";
 import {
+  circularQueueFrames,
+  dequePatternsFrames,
+  queueBasicsFrames,
+  queueUsingStacksFrames,
+} from "./queue";
+import {
   infixPostfixFrames,
   monotonicStackFrames,
   nextGreaterFrames,
@@ -145,6 +151,10 @@ const registry: Record<string, () => Frame[]> = {
   "infix-prefix-postfix": infixPostfixFrames,
   "next-greater-element": nextGreaterFrames,
   "monotonic-stack": monotonicStackFrames,
+  "queue-basics": queueBasicsFrames,
+  "circular-queue": circularQueueFrames,
+  "queue-using-stacks": queueUsingStacksFrames,
+  "deque-patterns": dequePatternsFrames,
   "pick-not-pick": pickNotPickFrames,
   "recursive-tree": recursiveTreeFrames,
   "backtracking-intro": backtrackingIntroFrames,

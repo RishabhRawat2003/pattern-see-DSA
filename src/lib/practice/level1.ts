@@ -121,6 +121,26 @@ import {
   twoSumIISolution,
 } from "./solutions/twoPointers";
 import {
+  designCircularDequeSolution,
+  designCircularQueueSolution,
+  findWinnerCircularGameSolution,
+} from "./solutions/circularQueue";
+import {
+  firstUniqueCharacterDequeSolution,
+  firstUniqueInStreamSolution,
+  slidingWindowMaximumSolution,
+} from "./solutions/dequePatterns";
+import {
+  movingAverageSolution,
+  numberOfRecentCallsSolution,
+  timeNeededToBuyTicketsSolution,
+} from "./solutions/queueBasics";
+import {
+  designFrontMiddleBackQueueSolution,
+  implementQueueUsingStacksSolution,
+  implementStackUsingQueuesSolution,
+} from "./solutions/queueUsingStacks";
+import {
   longestValidParenthesesSolution,
   minAddToMakeValidSolution,
   validParenthesesSolution,
@@ -1045,6 +1065,113 @@ def top_char(s):
     lc("daily-temperatures", "Daily Temperatures", "Medium", dailyTemperaturesMonoSolution),
     lc("largest-rectangle-in-histogram", "Largest Rectangle", "Hard", largestRectangleInHistogramSolution),
     lc("trapping-rain-water", "Trapping Rain Water", "Hard", trappingRainWaterSolution),
+  ),
+  "queue-basics": pack(
+    "Enqueue rear, dequeue front — FIFO waiting line.",
+    langs(
+      `from collections import deque
+q = deque()
+q.append(x)   # enqueue
+q.popleft()   # dequeue
+# front is q[0]`,
+      `queue<int> q;
+q.push(x);    // enqueue
+q.pop();      // dequeue
+// front is q.front()`,
+      `Deque<Integer> q = new ArrayDeque<>();
+q.offer(x);   // enqueue
+q.poll();     // dequeue
+// front is q.peek()`,
+      `const q = [];
+q.push(x);    // enqueue
+q.shift();    // dequeue
+// front is q[0]`,
+    ),
+    lc("number-of-recent-calls", "Number of Recent Calls", "Easy", numberOfRecentCallsSolution),
+    lc("time-needed-to-buy-tickets", "Time Needed to Buy Tickets", "Easy", timeNeededToBuyTicketsSolution),
+    lc("moving-average-from-data-stream", "Moving Average", "Easy", movingAverageSolution),
+  ),
+  "circular-queue": pack(
+    "Fixed ring: indices wrap with mod capacity. Reuse freed slots.",
+    langs(
+      `class CircularQueue:
+    def __init__(self, k):
+        self.a, self.k, self.f, self.n = [0]*k, k, 0, 0
+    def enQueue(self, v):
+        if self.n == self.k: return False
+        self.a[(self.f + self.n) % self.k] = v; self.n += 1; return True
+    def deQueue(self):
+        if self.n == 0: return False
+        self.f = (self.f + 1) % self.k; self.n -= 1; return True`,
+      `// a[(f+n)%k] = v; n++;
+// f = (f+1)%k; n--;`,
+      `// a[(f + n) % k] = v; n++;
+// f = (f + 1) % k; n--;`,
+      `// a[(f + n) % k] = v; n++;
+// f = (f + 1) % k; n--;`,
+    ),
+    lc("design-circular-queue", "Design Circular Queue", "Medium", designCircularQueueSolution),
+    lc("design-circular-deque", "Design Circular Deque", "Medium", designCircularDequeSolution),
+    lc("find-the-winner-of-the-circular-game", "Find the Winner", "Medium", findWinnerCircularGameSolution),
+  ),
+  "queue-using-stacks": pack(
+    "Push on in; pour to out when you need the front — amortized O(1).",
+    langs(
+      `class MyQueue:
+    def __init__(self):
+        self.inn, self.out = [], []
+    def push(self, x): self.inn.append(x)
+    def peek(self):
+        if not self.out:
+            while self.inn: self.out.append(self.inn.pop())
+        return self.out[-1]
+    def pop(self):
+        self.peek(); return self.out.pop()`,
+      `// two stacks: in / out
+// peek/pop: if out empty, pour in → out`,
+      `// two Deques as stacks: in / out
+// peek/pop: if out empty, pour in → out`,
+      `// two arrays as stacks: in / out
+// peek/pop: if out empty, pour in → out`,
+    ),
+    lc("implement-queue-using-stacks", "Queue using Stacks", "Easy", implementQueueUsingStacksSolution),
+    lc("implement-stack-using-queues", "Stack using Queues", "Easy", implementStackUsingQueuesSolution),
+    lc("design-front-middle-back-queue", "Front Middle Back Queue", "Medium", designFrontMiddleBackQueueSolution),
+  ),
+  "deque-patterns": pack(
+    "Double-ended queue; keep it monotonic for window max / first unique.",
+    langs(
+      `from collections import deque
+q = deque()
+# pop stale front; pop smaller backs; append i
+while q and q[0] <= i - k: q.popleft()
+while q and a[q[-1]] <= a[i]: q.pop()
+q.append(i)
+# max is a[q[0]]`,
+      `deque<int> q;
+while (!q.empty() && q.front() <= i - k) q.pop_front();
+while (!q.empty() && a[q.back()] <= a[i]) q.pop_back();
+q.push_back(i);
+// max is a[q.front()]`,
+      `Deque<Integer> q = new ArrayDeque<>();
+while (!q.isEmpty() && q.peekFirst() <= i - k) q.pollFirst();
+while (!q.isEmpty() && a[q.peekLast()] <= a[i]) q.pollLast();
+q.offerLast(i);
+// max is a[q.peekFirst()]`,
+      `const q = [];
+while (q.length && q[0] <= i - k) q.shift();
+while (q.length && a[q.at(-1)] <= a[i]) q.pop();
+q.push(i);
+// max is a[q[0]]`,
+    ),
+    lc("sliding-window-maximum", "Sliding Window Maximum", "Hard", slidingWindowMaximumSolution),
+    gfg(
+      "queue-based-approach-for-first-non-repeating-character-in-a-stream",
+      "First Non-Repeating in Stream",
+      "Medium",
+      firstUniqueInStreamSolution,
+    ),
+    lc("first-unique-character-in-a-string", "First Unique Character", "Easy", firstUniqueCharacterDequeSolution),
   ),
   "pick-not-pick": pack(
     "At index i: take it (and recurse) or skip it. Undo after take.",
