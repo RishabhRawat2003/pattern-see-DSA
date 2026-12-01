@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CodeRunner } from "@/components/CodeRunner";
+import { UserAnswerPanel } from "@/components/UserAnswerPanel";
 import { PatternPlayer } from "@/components/viz/PatternPlayer";
 import { loadProblemSolution } from "@/lib/practice/loadSolution";
 import type { PracticeSummary, ProblemSolution, TemplateLang } from "@/lib/types";
@@ -101,6 +102,8 @@ export function PatternDrill({ slug, pack }: { slug: string; pack: PracticeSumma
           hint="Skeleton for the pattern — copy and adapt from memory."
         />
       </div>
+
+      <UserAnswerPanel patternSlug={slug} lang={lang} setLang={setLang} />
 
       <div className="surface rounded-2xl p-5">
         <div className="flex flex-wrap items-end justify-between gap-2">

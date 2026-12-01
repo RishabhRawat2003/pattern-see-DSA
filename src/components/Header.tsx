@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { SessionMenu } from "@/components/SessionMenu";
 
 const links = [
   { href: "/level/1", label: "01", name: "Must-Have", live: true },
@@ -105,6 +106,7 @@ export function Header() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2 lg:ml-auto">
+          <SessionMenu />
           <Link
             href="/playground"
             className="hidden text-xs text-muted hover:text-paper sm:inline"
