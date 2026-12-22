@@ -66,21 +66,9 @@ a {
   inset: 0;
   z-index: 0;
   background: #100f0e;
-}
-
-.site-bg-wash {
-  position: absolute;
-  left: -10%;
-  right: -10%;
-  top: 38%;
-  height: 42%;
-  background: radial-gradient(
-    90% 70% at 50% 0%,
-    rgba(62, 48, 36, 0.55) 0%,
-    rgba(32, 26, 20, 0.28) 38%,
-    transparent 72%
-  );
-  filter: blur(40px);
+  /* Its own isolated layer: nothing inside repaints when the page scrolls. */
+  isolation: isolate;
+  contain: strict;
 }
 
 .site-bg-grain {
@@ -95,6 +83,19 @@ a {
 ::selection {
   background: rgba(232, 177, 90, 0.35);
   color: #1a140c;
+}
+
+/* Above-the-fold entrance that runs without JavaScript. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+.rise-in {
+  animation: rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in { animation: none; }
 }
 
 .display {
@@ -224,3 +225,14 @@ a { text-decoration: none; }
   color: var(--paper);
   -webkit-text-fill-color: var(--paper);
 }
+
+/* Keyboard focus — visible on every interactive element */
+:where(a, button, [role="tab"], [role="checkbox"], summary):focus-visible {
+  outline: 2px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+

@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import type { Frame } from "@/lib/types";
 import { PointerBadge, toneClass } from "./CellBox";
 import { highlightTones, spring } from "./motion";

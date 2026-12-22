@@ -15,19 +15,21 @@ const sans = Figtree({
 const mono = IBM_Plex_Mono({
   variable: "--font-plex",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "600"],
 });
 
 const display = Newsreader({
   variable: "--font-newsreader",
   subsets: ["latin"],
+  // .display only uses 400; the variable file with every weight is several times larger.
+  weight: "400",
   style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Visual DSA patterns for interviews`,
+    default: `${site.name} — Visual DSA patterns and system design`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
@@ -49,25 +51,33 @@ export const metadata: Metadata = {
     "dijkstra",
     "trie",
     "coding interview",
+    "system design",
+    "system design interview",
+    "system design roadmap",
+    "CAP theorem",
+    "load balancing",
+    "caching",
+    "database sharding",
   ],
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: site.locale,
     url: site.url,
     siteName: site.name,
-    title: `${site.name} — Visual DSA patterns for interviews`,
+    title: `${site.name} — Visual DSA patterns and system design`,
     description: site.description,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: `${site.name} — Visual DSA patterns`,
-    description: site.tagline,
-  },
+  // No fixed title here: X falls back to each page's og:title and description.
+  twitter: { card: "summary_large_image" },
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true },
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 

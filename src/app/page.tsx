@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HeroSketch } from "@/components/HeroSketch";
 import { JsonLd } from "@/components/JsonLd";
+import { MotionProvider } from "@/components/MotionProvider";
 import { allPatterns, levels } from "@/lib/curriculum";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
-    absolute: `${site.name} — Visual DSA patterns for coding interviews`,
+    absolute: `${site.name} — Visual DSA Patterns and System Design`,
   },
   description: site.description,
   alternates: { canonical: "/" },
@@ -52,13 +53,39 @@ export default function Home() {
             <Link href="/patterns/two-pointers" className="btn btn-ghost w-full sm:w-auto">
               Watch Two Pointers
             </Link>
-            <Link href="/review" className="btn btn-ghost w-full sm:w-auto">
-              Review queue
+            <Link
+              href="/system-design/w1-d1-performance-scaling"
+              className="btn btn-ghost w-full sm:w-auto"
+            >
+              System Design · W1D1
             </Link>
           </div>
         </div>
 
-        <HeroSketch />
+        <MotionProvider>
+          <HeroSketch />
+        </MotionProvider>
+      </section>
+
+      <section className="mt-10 sm:mt-14">
+        <Link
+          href="/system-design"
+          className="surface surface-hover flex flex-col gap-3 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+        >
+          <div>
+            <p className="kicker">New track</p>
+            <h2 className="display mt-2 text-2xl text-paper sm:text-3xl">
+              System Design roadmap
+            </h2>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-muted">
+              All 8 weeks are live — 40 days of interactive demos, from scaling and
+              databases to messaging, microservices, and real interview designs.
+            </p>
+          </div>
+          <span className="btn btn-primary shrink-0 self-start sm:self-center">
+            Open track
+          </span>
+        </Link>
       </section>
 
       <section className="mt-12 grid gap-3 sm:mt-16 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">

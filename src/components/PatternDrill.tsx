@@ -85,12 +85,12 @@ export function PatternDrill({ slug, pack }: { slug: string; pack: PracticeSumma
   return (
     <section className="mt-8 space-y-4">
       <div className="surface rounded-2xl p-5">
-        <p className="kicker">From the prompt</p>
+        <h2 className="kicker">From the prompt</h2>
         <p className="mt-3 text-sm leading-7 text-paper/85">{pack.cue}</p>
       </div>
 
       <div>
-        <p className="kicker mb-3">Pattern template</p>
+        <h2 className="kicker mb-3">Pattern template</h2>
         <CodeRunner
           lang={lang}
           setLang={(l) => {
@@ -108,7 +108,7 @@ export function PatternDrill({ slug, pack }: { slug: string; pack: PracticeSumma
       <div className="surface rounded-2xl p-5">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <p className="kicker">Three problems</p>
+            <h2 className="kicker">Three problems</h2>
             <p className="mt-1 text-sm text-muted">
               {solvedSet.size}/3 checked · stored on this device
             </p>

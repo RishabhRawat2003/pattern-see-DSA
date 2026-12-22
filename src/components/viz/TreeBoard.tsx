@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import type { Frame } from "@/lib/types";
 
 const fill: Record<string, string> = {

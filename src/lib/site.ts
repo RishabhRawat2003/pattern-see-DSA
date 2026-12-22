@@ -2,7 +2,7 @@ export const site = {
   name: "Patternsee",
   tagline: "See every DSA pattern",
   description:
-    "Patternsee is a visual DSA interview prep site. Walk through two pointers, trees, graphs, DP, DSU, tries, and more — one animated step at a time.",
+    "Visual coding interview prep: 90 animated DSA patterns, from two pointers to graphs and DP, plus a free 8-week system design roadmap with live demos.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://patternsee.dev",
   locale: "en_IN",
 } as const;

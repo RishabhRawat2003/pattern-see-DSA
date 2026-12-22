@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import { useEffect, useMemo, useState } from "react";
 import type { Frame } from "@/lib/types";
 import { ArrayBoard } from "./ArrayBoard";
@@ -111,14 +112,14 @@ export function PatternPlayer({ frames }: { frames: Frame[] }) {
         {board}
       </div>
 
-      <div className="viz-scroll flex justify-start gap-1 border-t border-[var(--line)] bg-[var(--ink-2)] px-3 py-3 sm:justify-center sm:px-4">
+      <div className="viz-scroll flex justify-start border-t border-[var(--line)] bg-[var(--ink-2)] px-2 py-1 sm:justify-center sm:px-4">
         {frames.map((_, idx) => (
           <button
             key={idx}
             type="button"
             aria-label={`Go to step ${idx + 1}`}
             onClick={() => { setPlaying(false); setI(idx); }}
-            className="relative h-1.5"
+            className="relative flex h-10 shrink-0 items-center px-1.5"
           >
             <motion.span
               layout

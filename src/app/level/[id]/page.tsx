@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd";
 import { PatternMark } from "@/components/PatternMark";
-import { getLevel } from "@/lib/curriculum";
-import { site } from "@/lib/site";
+import { getLevel, levels } from "@/lib/curriculum";
+import { patternName, seoDescription, seoTitle } from "@/lib/seo";
+import { absUrl, site } from "@/lib/site";
+
+// Only three levels exist, so render them all at build time.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return levels.map((l) => ({ id: String(l.id) }));
+}
 
 export async function generateMetadata({
   params,
@@ -12,15 +21,26 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const level = getLevel(Number(id));
-  if (!level) return { title: "Level not found" };
+  if (!level) return { title: "Level not found", robots: { index: false } };
   const count = level.groups.reduce((n, g) => n + g.patterns.length, 0);
-  const title = `Level ${level.id} ${level.title} — ${level.band} DSA patterns`;
-  const description = `${level.warning} ${count} patterns across ${level.groups.length} groups on ${site.name}.`;
+  const title = seoTitle(`${level.title} DSA Patterns`, [` for ${level.band} Interviews`, ` (Level ${level.id})`]);
+  const topics = level.groups.map((g) => g.title.replace(/ Patterns?$/, ""));
+  const description = seoDescription(
+    `${count} ${level.title.toLowerCase()} DSA patterns for coding interviews, animated step by step.`,
+    `Covers ${topics.slice(0, 3).join(", ")} and more.`,
+  );
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: `/level/${level.id}` },
-    openGraph: { title, description, url: `/level/${level.id}` },
+    openGraph: {
+      type: "website",
+      siteName: site.name,
+      locale: site.locale,
+      title,
+      description,
+      url: `/level/${level.id}`,
+    },
   };
 }
 
@@ -35,7 +55,34 @@ export default async function LevelPage({
 
   return (
     <main className="mx-auto w-full max-w-6xl min-w-0 flex-1 px-4 py-8 sm:px-6 sm:py-12">
-      <Link href="/" className="text-sm text-muted hover:text-paper">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "ItemList",
+              name: `${level.title} DSA patterns`,
+              itemListElement: level.groups
+                .flatMap((g) => g.patterns)
+                .filter((p) => p.ready)
+                .map((p, i) => ({
+                  "@type": "ListItem",
+                  position: i + 1,
+                  name: patternName(p),
+                  url: absUrl(`/patterns/${p.slug}`),
+                })),
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "DSA patterns", item: site.url },
+                { "@type": "ListItem", position: 2, name: `Level ${level.id}: ${level.title}`, item: absUrl(`/level/${level.id}`) },
+              ],
+            },
+          ],
+        }}
+      />
+      <Link href="/" className="-my-2 inline-flex min-h-10 items-center text-sm text-muted hover:text-paper">
         ← All levels
       </Link>
 

@@ -271,7 +271,7 @@ export function OnlineCompiler({ variant = "page" }: { variant?: "page" | "embed
             key={l.id}
             type="button"
             onClick={() => changeLang(l.id)}
-            className={`shrink-0 rounded-md px-3 py-1.5 text-xs ${
+            className={`min-h-10 shrink-0 rounded-md px-3 py-1.5 text-xs sm:min-h-0 ${
               lang === l.id
                 ? "bg-paper/10 text-paper"
                 : "text-muted hover:bg-paper/5 hover:text-paper"

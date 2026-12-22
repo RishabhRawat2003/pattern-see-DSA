@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Review queue",
   description: `Patterns marked for review on ${site.name}, stored on this device.`,
   alternates: { canonical: "/review" },
+  robots: { index: false, follow: true },
 };
 
 export default function ReviewPage() {

@@ -2,12 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
+import { MotionProvider } from "@/components/MotionProvider";
 import { PatternDrill } from "@/components/PatternDrill";
 import { PatternVisualizer } from "@/components/viz/PatternVisualizer";
 import { allPatterns, getGroupByPattern, getPattern } from "@/lib/curriculum";
 import { getDemoFrames } from "@/lib/demos";
 import { getPracticeSummary } from "@/lib/practice";
-import { site } from "@/lib/site";
+import { patternName, seoDescription, seoTitle } from "@/lib/seo";
+import { absUrl, site } from "@/lib/site";
+
+// Every pattern is prerendered; any other slug is a real 404.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return allPatterns().map((p) => ({ slug: p.slug }));
@@ -22,15 +27,22 @@ export async function generateMetadata({
   const pattern = getPattern(slug);
   const ctx = getGroupByPattern(slug);
   if (!pattern || !ctx) return { title: "Pattern not found" };
-  const title = `${pattern.title} visualization`;
-  const description = `${pattern.intuition} Time ${pattern.complexity.time}, extra space ${pattern.complexity.space}. Example: ${pattern.example}`;
+  const name = patternName(pattern);
+  const title = seoTitle(name, [": Visual Guide and Code", ": Visual Guide", " Explained"]);
+  const description = seoDescription(
+    pattern.intuition,
+    `Time ${pattern.complexity.time}, space ${pattern.complexity.space}.`,
+    "Animated walkthrough, code template and practice problems.",
+  );
   return {
-    title,
+    title: { absolute: title },
     description,
-    keywords: [pattern.title, ctx.group.title, "DSA", "visualization", site.name],
+    keywords: [name, ctx.group.title, "DSA", "visualization", site.name],
     alternates: { canonical: `/patterns/${pattern.slug}` },
     openGraph: {
-      title: `${pattern.title} · ${site.name}`,
+      siteName: site.name,
+      locale: site.locale,
+      title,
       description,
       url: `/patterns/${pattern.slug}`,
       type: "article",
@@ -60,27 +72,41 @@ export default async function PatternPage({
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "LearningResource",
-          name: pattern.title,
-          description: pattern.intuition,
-          educationalLevel: `Level ${pattern.level}`,
-          learningResourceType: "Interactive visualization",
-          url: `${site.url}/patterns/${pattern.slug}`,
-          isPartOf: { "@type": "Course", name: site.name, url: site.url },
-          teaches: pattern.title,
+          "@graph": [
+            {
+              "@type": "LearningResource",
+              name: patternName(pattern),
+              description: pattern.intuition,
+              educationalLevel: `Level ${pattern.level}`,
+              learningResourceType: "Interactive visualization",
+              url: absUrl(`/patterns/${pattern.slug}`),
+              inLanguage: "en",
+              isPartOf: { "@type": "Course", name: `${site.name}: Visual DSA interview prep`, url: site.url },
+              teaches: patternName(pattern),
+              provider: { "@type": "Organization", name: site.name, url: site.url },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "DSA patterns", item: site.url },
+                { "@type": "ListItem", position: 2, name: `Level ${pattern.level}`, item: absUrl(`/level/${pattern.level}`) },
+                { "@type": "ListItem", position: 3, name: patternName(pattern), item: absUrl(`/patterns/${pattern.slug}`) },
+              ],
+            },
+          ],
         }}
       />
-      <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted">
-        <Link href="/" className="hover:text-paper">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted">
+        <Link href="/" className="-my-2 inline-flex min-h-10 items-center hover:text-paper">
           Home
         </Link>
         <span>/</span>
-        <Link href={`/level/${pattern.level}`} className="hover:text-paper">
+        <Link href={`/level/${pattern.level}`} className="-my-2 inline-flex min-h-10 items-center hover:text-paper">
           Level {pattern.level}
         </Link>
         <span className="hidden sm:inline">/</span>
         <span className="hidden text-paper/70 sm:inline">{ctx.group.title}</span>
-      </div>
+      </nav>
 
       <div className="mt-5 flex flex-col gap-4 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
         <div className="min-w-0">
@@ -106,7 +132,7 @@ export default async function PatternPage({
           {pattern.level}.
         </div>
       ) : (
-        <>
+        <MotionProvider>
           <section className="mt-8 min-w-0">
             <PatternVisualizer frames={frames} />
           </section>
@@ -114,8 +140,18 @@ export default async function PatternPage({
             <Info title="Intuition" body={pattern.intuition} />
             <Info title="When to use" body={pattern.whenToUse} />
           </div>
+          <details className="surface mt-4 rounded-2xl p-5">
+            <summary className="min-h-6 cursor-pointer text-sm text-paper/85 hover:text-paper">
+              <h2 className="inline">Read the walkthrough as text ({frames.length} steps)</h2>
+            </summary>
+            <ol className="mt-4 list-decimal space-y-2 pl-6 text-sm leading-7 text-paper/85">
+              {frames.map((f, i) => (
+                <li key={i}>{f.caption}</li>
+              ))}
+            </ol>
+          </details>
           {practice ? <PatternDrill slug={pattern.slug} pack={practice} /> : null}
-        </>
+        </MotionProvider>
       )}
 
       <div className="mt-10 grid gap-3 border-t border-[var(--line)] pt-6 sm:mt-12 sm:grid-cols-2">
@@ -144,7 +180,7 @@ export default async function PatternPage({
 function Info({ title, body }: { title: string; body: string }) {
   return (
     <div className="surface rounded-2xl p-5">
-      <p className="kicker">{title}</p>
+      <h2 className="kicker">{title}</h2>
       <p className="mt-3 text-sm leading-7 text-paper/85">{body}</p>
     </div>
   );

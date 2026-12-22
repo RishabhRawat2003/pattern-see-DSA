@@ -199,7 +199,7 @@ export function SessionMenu() {
       ) : (
         <button
           type="button"
-          className="hidden text-xs text-muted hover:text-paper sm:inline"
+          className="hidden min-h-10 items-center px-1 text-xs text-muted hover:text-paper sm:inline-flex"
           onClick={() => {
             setError(null);
             setOpen(true);
@@ -211,14 +211,21 @@ export function SessionMenu() {
 
       <button
         type="button"
-        className="text-xs text-muted hover:text-paper sm:hidden"
+        aria-label={session ? `Sign out ${session.name}` : "Sign in or start a session"}
+        title={session ? `Sign out ${session.name}` : "Session"}
+        className={`grid h-10 w-10 place-items-center rounded-full border sm:hidden ${
+          session ? "border-jade/40 text-jade" : "border-[var(--line)] text-muted hover:text-paper"
+        }`}
         onClick={() =>
           session
             ? void logoutSession().then(() => setSession(null))
             : (setError(null), setOpen(true))
         }
       >
-        {session ? "Out" : "In"}
+        <svg aria-hidden viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+          <circle cx="12" cy="8" r="3.5" />
+          <path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5" />
+        </svg>
       </button>
 
       {modal}
